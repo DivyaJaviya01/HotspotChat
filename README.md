@@ -1,97 +1,92 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# ⚡ HotspotChat
 
-# Getting Started
+Decentralized, Off-Grid, Real-Time Mobile Chat over Local networks. **Zero Internet Required!**
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+HotspotChat is a lightweight, high-performance messaging application designed for offline environments (festivals, emergency zones, subways, or wilderness). It dynamically scans your local network, auto-discovers or starts a local WebSocket server on your Android device, and allows anyone on the same network to join rooms and chat instantly.
 
-## Step 1: Start Metro
+---
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## ✨ Features
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+* **🌐 100% Offline**: Works entirely on local Wi-Fi or mobile hotspot networks. No active internet or cell carrier required.
+* **🔄 Zero-Config Auto-Discovery**: Tapping "Scan Network" automatically detects the gateway IP to locate active hosts, or promotes you to host if you are the first device.
+* **📱 Embedded Kotlin Server**: Runs a native lightweight WebSocket server right inside the host's Android system.
+* **🔒 Secure Lobby Rooms**: Create public rooms or protect them with password authentication.
+* **💬 Dynamic Chat State**: Supports active room user presence lists and real-time typing indicators.
+* **🎨 Premium Dark UI**: Curated sleek dark mode, harmonized HSL Indigo accents, responsive modals, and modern layout.
+* **ℹ️ Embedded Help Guide**: Built-in interactive user guide modal detailing connection procedures.
 
-```sh
-# Using npm
-npm start
+---
 
-# OR using Yarn
-yarn start
+## 🛠️ Tech Stack
+
+* **Frontend Framework**: React Native (0.86.0) + TypeScript
+* **Native Module**: Custom Java/Kotlin WebSocket Server Module
+* **Icons**: React Native Vector Icons (Material Community Icons)
+* **Styling**: Scoped React Native StyleSheet
+
+---
+
+## 📐 How it Works
+
+```mermaid
+sequenceDiagram
+    participant User A (Host)
+    participant User B (Client)
+    Note over User A, User B: Connected to User A's mobile Hotspot
+    User B->>User B: Tap "Scan Network"
+    User B->>User B: Resolve Gateway IP address
+    User B->>User A: Attempt WebSocket connection on Port 3000
+    User A-->>User B: Accept connection
+    Note over User A, User B: WebSockets active over Local IP.
 ```
 
-## Step 2: Build and run your app
+1. **Network Mesh**: One device turns on Mobile Hotspot; other devices connect to it. Alternatively, all devices connect to the same router.
+2. **Server Promotion**: The first device to scan starts a local server on port `3000` using Android's socket libraries.
+3. **Gateway Discovery**: Connecting devices query the default gateway of their Wi-Fi interface, find the host machine's local IP, and establish persistent socket connections.
+4. **Data Broadcasts**: Rooms, messages, and user states are broadcast across the local WebSocket network instantly.
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+---
 
-### Android
+## 🚀 Setup & Execution
 
-```sh
-# Using npm
-npm run android
+### Prerequisites
 
-# OR using Yarn
-yarn android
-```
+* [Android SDK](https://developer.android.com/studio) installed.
+* [Node.js](https://nodejs.org/) (version `>= 22.11.0`).
+* Physical Android device (recommended) or Emulator.
 
-### iOS
+### Getting Started
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+1. **Clone the Repository**
+   ```sh
+   git clone https://github.com/DivyaJaviya01/HotspotChat.git
+   cd HotspotChat/HotspotChat-Mobile
+   ```
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+2. **Install Dependencies**
+   ```sh
+   npm install
+   ```
 
-```sh
-bundle install
-```
+3. **Start the Metro Server**
+   ```sh
+   npm start
+   ```
 
-Then, and every time you update your native dependencies, run:
+4. **Run on Connected Android Device**
+   Ensure USB debugging is enabled and your device is connected via USB.
+   ```sh
+   npm run android
+   ```
 
-```sh
-bundle exec pod install
-```
+5. **Local Port Forwarding (If using USB debugging for testing)**
+   ```sh
+   adb reverse tcp:8081 tcp:8081
+   ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+---
 
-```sh
-# Using npm
-npm run ios
+## 🔒 License
 
-# OR using Yarn
-yarn ios
-```
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Made with ❤️ by [Divya Javiya](https://github.com/DivyaJaviya01). Open-sourced under the MIT License.
