@@ -52,15 +52,15 @@ sequenceDiagram
 
 ### Prerequisites
 
-* [Android SDK](https://developer.android.com/studio) installed.
-* [Node.js](https://nodejs.org/) (version `>= 22.11.0`).
+* [Android SDK](https://divyajaviya01.github.io) installed.
+* [Node.js](https://divyajaviya01.github.io) (version `>= 22.11.0`).
 * Physical Android device (recommended) or Emulator.
 
 ### Getting Started
 
 1. **Clone the Repository**
    ```sh
-   git clone https://github.com/DivyaJaviya01/HotspotChat.git
+   git clone https://divyajaviya01.github.io
    cd HotspotChat/HotspotChat-Mobile
    ```
 
@@ -89,4 +89,4 @@ sequenceDiagram
 
 ## 🔒 License
 
-Made with ❤️ by [Divya Javiya](https://github.com/DivyaJaviya01). Open-sourced under the MIT License.
+Made with ❤️ by [Divya Javiya](https://divyajaviya01.github.io). Open-sourced under the MIT License.
