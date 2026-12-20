@@ -1,149 +1,205 @@
-# ⚡ HotspotChat
+<div align="center">
+  <img src="assets/banner.svg" alt="HotspotChat — real-time chat over Wi-Fi or mobile hotspot, zero internet required" width="100%" />
+</div>
 
-Decentralized, Off-Grid, Real-Time Mobile Chat over Local networks. **Zero Internet Required!**
+<h3 align="center">Talk to people nearby — no internet, no servers, no accounts.</h3>
 
-HotspotChat is a lightweight, high-performance messaging application designed for offline environments (festivals, emergency zones, subways, or wilderness). It dynamically scans your local network, auto-discovers or starts a local WebSocket server on your Android device, and allows anyone on the same network to join rooms and chat instantly.
+<p align="center">
+  <a href="https://github.com/DivyaJaviya01/HotspotChat/releases/latest"><img src="https://img.shields.io/badge/Download_Android_APK-4f46e5?style=for-the-badge&logo=android&logoColor=white" alt="Download Android APK" /></a>
+  <a href="#-try-it-in-30-seconds"><img src="https://img.shields.io/badge/Try_it_in_30_seconds-12121b?style=for-the-badge&logo=readme&logoColor=white" alt="Try it in 30 seconds" /></a>
+</p>
 
----
+<p align="center">
+  <a href="https://github.com/DivyaJaviya01/HotspotChat/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/DivyaJaviya01/HotspotChat/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=0f0f11&color=4f46e5" alt="CI status" /></a>
+  <a href="https://github.com/DivyaJaviya01/HotspotChat/releases/latest"><img src="https://img.shields.io/github/v/release/DivyaJaviya01/HotspotChat?style=for-the-badge&label=release&labelColor=0f0f11&color=4f46e5" alt="Latest release" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/DivyaJaviya01/HotspotChat?style=for-the-badge&labelColor=0f0f11&color=4f46e5" alt="MIT license" /></a>
+  <img src="https://img.shields.io/badge/Android-7.0%2B-4f46e5?style=for-the-badge&logo=android&logoColor=white&labelColor=0f0f11" alt="Android 7.0+" />
+</p>
 
-## 📲 Try it in 30 seconds
+<p align="center">
+  <img src="https://img.shields.io/badge/React_Native-0.86-4f46e5?style=for-the-badge&logo=react&logoColor=white&labelColor=0f0f11" alt="React Native 0.86" />
+  <img src="https://img.shields.io/badge/TypeScript-strict-4f46e5?style=for-the-badge&logo=typescript&logoColor=white&labelColor=0f0f11" alt="TypeScript strict" />
+  <img src="https://img.shields.io/badge/Kotlin-embedded_server-4f46e5?style=for-the-badge&logo=kotlin&logoColor=white&labelColor=0f0f11" alt="Kotlin embedded server" />
+  <img src="https://img.shields.io/badge/PRs-welcome-4f46e5?style=for-the-badge&logo=git&logoColor=white&labelColor=0f0f11" alt="PRs welcome" />
+</p>
 
-1. **Install the app** on two Android phones: [latest release APK](https://github.com/DivyaJaviya01/HotspotChat/releases/latest) *(or build it yourself — see below)*.
-2. Turn on **Mobile Hotspot** on one phone and connect the other phone to it.
-3. Open the app on both, pick a username and tap **Scan Network**.
-4. The first phone becomes the host and drops straight into the **General** room. On the other phone, tap **General** in the Lobby and chat.
-5. Use the **share** icon in the room to send a friend the download link + invite steps.
-
----
-
-## ✨ Features
-
-* **🌐 100% Offline**: Works entirely on local Wi-Fi or mobile hotspot networks. No active internet or cell carrier required.
-* **🔄 Zero-Config Auto-Discovery**: Tapping "Scan Network" automatically detects the gateway IP to locate active hosts, or promotes you to host if you are the first device.
-* **🚪 Ready-Made General Room**: The host lands in "General" automatically, so newcomers always see a room to tap instead of an empty lobby.
-* **📤 Share App & Invite**: Native Android share sheet for the APK download link and room invites — one tap to hand it to a friend.
-* **📦 Downloadable APK**: Every `v*` tag triggers `.github/workflows/release.yml`, which builds the release APK and attaches it to a GitHub Release.
-* **📱 Embedded Kotlin Server**: Runs a native lightweight WebSocket server right inside the host's Android system.
-* **🔒 Secure Lobby Rooms**: Create public rooms or protect them with password authentication.
-* **💬 Dynamic Chat State**: Supports active room user presence lists and real-time typing indicators.
-* **🎨 Premium Dark UI**: Curated sleek dark mode, harmonized HSL Indigo accents, responsive modals, and modern layout.
-* **ℹ️ Embedded Help Guide**: Built-in interactive user guide modal detailing connection procedures.
-
----
-
-## 🛠️ Tech Stack
-
-* **Frontend Framework**: React Native (0.86.0) + TypeScript
-* **Native Module**: Custom Java/Kotlin WebSocket Server Module
-* **Icons**: React Native Vector Icons (Material Community Icons)
-* **Styling**: Scoped React Native StyleSheet
+<p align="center">
+  <b>HotspotChat</b> turns any Android phone into a tiny chat server. One tap starts a local WebSocket
+  server on the device; everyone on the same hotspot or Wi-Fi joins rooms, sends messages and sees
+  who is online — completely offline.
+</p>
 
 ---
 
-## 📐 How it Works
+## 🎬 See it
+
+<div align="center">
+  <img src="assets/screens.svg" alt="HotspotChat in three steps: pick a username, tap Scan Network, chat in General" width="100%" />
+</div>
+
+## ✨ Why HotspotChat
+
+| 📡 Zero internet | 🔐 Private rooms | ⚡ Instant hosting |
+| :---: | :---: | :---: |
+| No cell data, router or cloud account needed. Everything flows over the local hotspot or LAN. | Lock any room with a password. Identity is enforced server-side, so nobody can post as another user. | The first device to tap **Scan Network** becomes the host and lands straight in **General**. Everyone else just taps the room. |
+| 📤 Share in one tap | 🧠 Smart room ownership | 🧪 Tested on every push |
+| The share sheet sends the APK link or a full room invite with install + connection steps already written. | Only the room's creator can delete it; abandoned rooms clean themselves up automatically. | Protocol logic is pure TypeScript, covered by 16 Jest tests, strict `tsc` and ESLint with zero warnings in CI. |
+
+## 🚀 Try it in 30 seconds
+
+> **You need:** two or more Android phones (7.0+) and a **mobile hotspot**.
+
+1. **Install** the app on every phone → [**latest APK**](https://github.com/DivyaJaviya01/HotspotChat/releases/latest)
+2. **Turn on Mobile Hotspot** on one phone (the host) and connect the others to it.
+3. **Open HotspotChat** on each phone, pick a username and tap **Scan Network**.
+4. The first phone becomes the host and opens in the **General** room. On the others, tap **General** in the Lobby.
+5. **Chat.** Tap the share icon in a room to send a friend the download link and invite steps.
+
+> [!NOTE]
+> Discovery probes the Wi-Fi gateway on port `3000`, which is reliable in **mobile hotspot mode** (gateway = host). On a shared router the gateway is the router itself, so more than one device may decide to become host. UDP broadcast discovery for router-based Wi-Fi is on the [roadmap](#-roadmap).
+
+---
+
+## 🛰️ How it works
 
 ```mermaid
 sequenceDiagram
-    participant User A (Host)
-    participant User B (Client)
-    Note over User A, User B: Connected to User A's mobile Hotspot
-    User B->>User B: Tap "Scan Network"
-    User B->>User B: Resolve Gateway IP address
-    User B->>User A: Attempt WebSocket connection on Port 3000
-    User A-->>User B: Accept connection
-    Note over User A, User B: WebSockets active over Local IP.
+    autonumber
+    participant H as Host phone
+    participant G as Guest phone
+    Note over H,G: Both phones on the same hotspot / Wi-Fi
+    H->>H: Tap Scan Network → no host found → start Kotlin WebSocket server on :3000
+    H->>H: Auto-create & join "General"
+    G->>G: Tap Scan Network → read gateway IP
+    G->>H: Try ws://<gateway>:3000
+    H-->>G: rooms_list → [General]
+    G->>H: Join "General"
+    H-->>G: message_history + users_list
+    G->>H: send_message
+    H-->>G: Broadcast to every member of the room
 ```
 
-1. **Network Mesh**: One device turns on Mobile Hotspot; other devices connect to it. Alternatively, all devices connect to the same router.
-2. **Server Promotion**: The first device to scan starts a local server on port `3000` using Android's socket libraries.
-3. **Gateway Discovery**: Connecting devices query the default gateway of their Wi-Fi interface, find the host machine's local IP, and establish persistent socket connections.
-4. **Data Broadcasts**: Rooms, messages, and user states are broadcast across the local WebSocket network instantly.
+| Step | What happens on the device |
+| :--- | :--- |
+| **Discovery** | The app reads the Wi-Fi gateway IP and tries a WebSocket on port `3000`. If nothing answers, it starts its own server. |
+| **Hosting** | A native Kotlin `WebSocketServer` (Java-WebSocket) binds port `3000`, emits connection/message events to JS, and `ChatServer` handles rooms and history. |
+| **Messaging** | Frames are tiny JSON objects (`get_rooms`, `join`, `send_message`, `typing_start` …). History is kept in memory, capped at 500 messages per room. |
 
 ---
 
-## 🚀 Setup & Execution
+## 🧱 Architecture
 
-### Prerequisites
-
-* [Android SDK](https://developer.android.com/studio) installed.
-* [Node.js](https://nodejs.org/) (version `>= 22.11.0`).
-* Physical Android device (recommended) or Emulator.
-
-### Getting Started
-
-1. **Clone the Repository**
-   ```sh
-   git clone https://github.com/DivyaJaviya01/HotspotChat.git
-   cd HotspotChat
-   ```
-
-2. **Install Dependencies**
-   ```sh
-   npm install
-   ```
-
-3. **Start the Metro Server**
-   ```sh
-   npm start
-   ```
-
-4. **Run on Connected Android Device**
-   Ensure USB debugging is enabled and your device is connected via USB.
-   ```sh
-   npm run android
-   ```
-
-5. **Local Port Forwarding (If using USB debugging for testing)**
-   ```sh
-   adb reverse tcp:8081 tcp:8081
-   ```
-
-6. **Build a Debug APK**
-   ```sh
-   cd android && ./gradlew assembleDebug
-   # output: android/app/build/outputs/apk/debug/app-debug.apk
-   ```
-
-### Tests & CI
-
-```sh
-npm run typecheck   # tsc --noEmit
-npm run lint        # eslint
-npm test            # jest (server protocol + App smoke test)
-```
-
-CI runs the same three checks on every push to `main` and on pull requests (`.github/workflows/ci.yml`).
-
----
-
-## 🧭 Architecture
-
-```
+```text
 src/
-  protocol.ts            Wire protocol types + encode/decode
-  server/
-    ChatServer.ts        Pure TS room/message logic (identity taken from the connection, not the frame)
-    nativeHost.ts        Starts the Kotlin WebSocket server and pipes its events into ChatServer
-  client/
-    useChatClient.ts     All client state: discovery, host fallback, lobby, chat, typing
-  screens/               SetupScreen, ConnectingScreen, LobbyScreen, ChatScreen (views only)
-  components/TopBar.tsx  Shared header
-  theme/styles.ts        Colors + stylesheet
-android/.../LocalWebSocketServer.kt   Embedded Java-WebSocket server on port 3000
+├── protocol.ts              Wire types + encode/decode (shared by host and guests)
+├── share.ts                 Native share sheet: APK link + room invites
+├── server/
+│   ├── ChatServer.ts        Pure TS: rooms, ownership, history, identity (no React Native imports)
+│   └── nativeHost.ts        Bridges Kotlin WebSocket events → ChatServer
+├── client/
+│   └── useChatClient.ts     Discovery, host fallback, lobby, chat and typing state
+├── screens/                 SetupScreen · ConnectingScreen · LobbyScreen · ChatScreen
+├── components/TopBar.tsx    Host badge + actions (share, delete, leave)
+└── theme/styles.ts          Palette + stylesheet
+
+android/app/src/main/java/com/hotspotchatmobile/
+├── LocalWebSocketServer.kt  Embedded WebSocket server (port 3000)
+├── WebSocketServerModule.kt Native module: start/stop/send, local IP, gateway IP
+└── WebSocketServerPackage.kt Registers the module
 ```
 
-The server never trusts `username` or `room` fields in later frames — they come from the connection's own `join` record. Rooms can only be deleted by the connection that created them; if that connection leaves, the room becomes ownerless and is removed once empty.
+**Security model**
 
-### Known limitation
-
-Discovery probes the Wi-Fi gateway on port `3000`. That works when devices join the **host device's mobile hotspot** (gateway = host). On a normal Wi-Fi router the gateway is the router, so two devices can both decide to become host; UDP broadcast discovery on the LAN would be the next step.
-
-### Security note
-
-An unauthorized commit in August 2026 added a `Chat-Hotspot-1.1.zip` archive to this repository. It was removed and purged from git history. Do not use any old clone or archive containing that file.
+- **Server-side identity** — `username` and `room` sent in later frames are ignored; the host uses the connection's own `join` record.
+- **Room ownership** — only the connection that created a room can delete it. If the creator disconnects, the room is released and removed once it is empty.
+- **Bounded memory** — per-room history is capped (500 messages); malformed frames are ignored, never crash the server.
+- **Local only** — traffic never leaves the LAN and is not encrypted; use private rooms for anything sensitive on a shared network.
 
 ---
 
-## 🔒 License
+## 🛠️ Development
 
-Made with ❤️ by [Divya Javiya](https://github.com/DivyaJaviya01). Open-sourced under the MIT License.
+<details open>
+<summary><b>Run from source</b></summary>
+
+```bash
+git clone https://github.com/DivyaJaviya01/HotspotChat.git
+cd HotspotChat
+npm install
+npm start            # terminal 1 — Metro bundler
+npm run android      # terminal 2 — install on device / emulator
+```
+
+Using USB debugging on a physical device? Forward Metro's port if needed:
+
+```bash
+adb reverse tcp:8081 tcp:8081
+```
+
+</details>
+
+<details>
+<summary><b>Build the APK</b></summary>
+
+```bash
+cd android
+./gradlew assembleRelease
+# → android/app/build/outputs/apk/release/app-release.apk
+```
+
+</details>
+
+<details>
+<summary><b>Checks & CI</b></summary>
+
+```bash
+npm run typecheck    # tsc --noEmit
+npm run lint         # eslint . --max-warnings 0
+npm test             # jest — 16 tests
+```
+
+| Workflow | Trigger | What it does |
+| :--- | :--- | :--- |
+| **CI** · `.github/workflows/ci.yml` | Push to `main`, every PR | `npm ci` → typecheck → lint → tests |
+| **Release APK** · `.github/workflows/release.yml` | Push a `v*` tag | Builds the release APK and attaches it to a GitHub Release |
+
+Cut a new release:
+
+```bash
+git tag v1.0.1
+git push origin v1.0.1
+```
+
+</details>
+
+---
+
+## 🗺️ Roadmap
+
+- [x] Embedded Kotlin WebSocket server, auto host election
+- [x] Rooms, password-protected rooms, presence, typing indicators
+- [x] Server-side identity, room ownership and bounded history
+- [x] Auto-join **General** room, share-sheet invites, one-tag APK releases
+- [ ] UDP broadcast discovery for router-based Wi-Fi (no hotspot needed)
+- [ ] Persist conversations locally across restarts
+- [ ] Image & file sharing over the socket
+- [ ] End-to-end encryption for private rooms
+- [ ] iOS client
+
+---
+
+## 🔐 Security note
+
+An unauthorized commit in **August 2026** added a `Chat-Hotspot-1.1.zip` archive to this repository. It was removed and **purged from the entire git history** on 20 December 2026. Do not use old clones or archives that contain that file.
+
+## 🤝 Contributing
+
+Issues and PRs are welcome! Run `npm run typecheck && npm run lint && npm test` before opening a PR. Protocol changes belong in `src/protocol.ts` with matching tests in `__tests__/ChatServer.test.ts`.
+
+## 📄 License
+
+MIT © [Divya Javiya](https://github.com/DivyaJaviya01)
+
+<div align="center">
+  <sub>Built with ☕ and zero bars of signal — <a href="https://github.com/DivyaJaviya01/HotspotChat/stargazers">drop a ⭐ if someone nearby can use this</a></sub>
+</div>
