@@ -61,7 +61,7 @@ sequenceDiagram
 1. **Clone the Repository**
    ```sh
    git clone https://github.com/DivyaJaviya01/HotspotChat.git
-   cd HotspotChat/HotspotChat-Mobile
+   cd HotspotChat
    ```
 
 2. **Install Dependencies**
@@ -84,6 +84,50 @@ sequenceDiagram
    ```sh
    adb reverse tcp:8081 tcp:8081
    ```
+
+6. **Build a Debug APK**
+   ```sh
+   cd android && ./gradlew assembleDebug
+   # output: android/app/build/outputs/apk/debug/app-debug.apk
+   ```
+
+### Tests & CI
+
+```sh
+npm run typecheck   # tsc --noEmit
+npm run lint        # eslint
+npm test            # jest (server protocol + App smoke test)
+```
+
+CI runs the same three checks on every push to `main` and on pull requests (`.github/workflows/ci.yml`).
+
+---
+
+## 🧭 Architecture
+
+```
+src/
+  protocol.ts            Wire protocol types + encode/decode
+  server/
+    ChatServer.ts        Pure TS room/message logic (identity taken from the connection, not the frame)
+    nativeHost.ts        Starts the Kotlin WebSocket server and pipes its events into ChatServer
+  client/
+    useChatClient.ts     All client state: discovery, host fallback, lobby, chat, typing
+  screens/               SetupScreen, ConnectingScreen, LobbyScreen, ChatScreen (views only)
+  components/TopBar.tsx  Shared header
+  theme/styles.ts        Colors + stylesheet
+android/.../LocalWebSocketServer.kt   Embedded Java-WebSocket server on port 3000
+```
+
+The server never trusts `username` or `room` fields in later frames — they come from the connection's own `join` record. Rooms can only be deleted by the connection that created them; if that connection leaves, the room becomes ownerless and is removed once empty.
+
+### Known limitation
+
+Discovery probes the Wi-Fi gateway on port `3000`. That works when devices join the **host device's mobile hotspot** (gateway = host). On a normal Wi-Fi router the gateway is the router, so two devices can both decide to become host; UDP broadcast discovery on the LAN would be the next step.
+
+### Security note
+
+An unauthorized commit in August 2026 added a `Chat-Hotspot-1.1.zip` archive to this repository. It was removed and purged from git history. Do not use any old clone or archive containing that file.
 
 ---
 
