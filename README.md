@@ -186,6 +186,8 @@ git push origin v1.0.1
 - [ ] End-to-end encryption for private rooms
 - [ ] iOS client
 
+📋 **Detailed working plan, session notes and release checklist:** [`NEXT_STEPS.md`](NEXT_STEPS.md)
+
 ---
 
 ## 🔐 Security note
