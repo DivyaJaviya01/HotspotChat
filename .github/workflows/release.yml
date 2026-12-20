@@ -26,8 +26,6 @@ jobs:
           java-version: 17
           cache: gradle
 
-      - uses: android-actions/setup-android@v3
-
       - name: Install JS dependencies
         run: npm ci
 
