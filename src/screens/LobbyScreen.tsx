@@ -18,6 +18,7 @@ import { ChatClient } from '../client/useChatClient';
 import { TopBar } from '../components/TopBar';
 import { RoomInfo } from '../protocol';
 import { colors, styles, ui } from '../theme/styles';
+import { shareApp } from '../share';
 
 const sheetBehavior = Platform.OS === 'ios' ? 'padding' : 'height';
 
@@ -58,7 +59,10 @@ export function LobbyScreen({ client }: { client: ChatClient }) {
         icon="home-variant-outline"
         title="Lobby"
         hostIp={client.isHost ? client.localIp : undefined}
-        actions={[{ icon: 'logout-variant', onPress: client.disconnect }]}
+        actions={[
+          { icon: 'share-variant', tone: 'neutral', onPress: shareApp },
+          { icon: 'logout-variant', onPress: client.disconnect },
+        ]}
       />
 
       <FlatList

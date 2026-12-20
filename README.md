@@ -6,10 +6,23 @@ HotspotChat is a lightweight, high-performance messaging application designed fo
 
 ---
 
+## 📲 Try it in 30 seconds
+
+1. **Install the app** on two Android phones: [latest release APK](https://github.com/DivyaJaviya01/HotspotChat/releases/latest) *(or build it yourself — see below)*.
+2. Turn on **Mobile Hotspot** on one phone and connect the other phone to it.
+3. Open the app on both, pick a username and tap **Scan Network**.
+4. The first phone becomes the host and drops straight into the **General** room. On the other phone, tap **General** in the Lobby and chat.
+5. Use the **share** icon in the room to send a friend the download link + invite steps.
+
+---
+
 ## ✨ Features
 
 * **🌐 100% Offline**: Works entirely on local Wi-Fi or mobile hotspot networks. No active internet or cell carrier required.
 * **🔄 Zero-Config Auto-Discovery**: Tapping "Scan Network" automatically detects the gateway IP to locate active hosts, or promotes you to host if you are the first device.
+* **🚪 Ready-Made General Room**: The host lands in "General" automatically, so newcomers always see a room to tap instead of an empty lobby.
+* **📤 Share App & Invite**: Native Android share sheet for the APK download link and room invites — one tap to hand it to a friend.
+* **📦 Downloadable APK**: Every `v*` tag triggers `.github/workflows/release.yml`, which builds the release APK and attaches it to a GitHub Release.
 * **📱 Embedded Kotlin Server**: Runs a native lightweight WebSocket server right inside the host's Android system.
 * **🔒 Secure Lobby Rooms**: Create public rooms or protect them with password authentication.
 * **💬 Dynamic Chat State**: Supports active room user presence lists and real-time typing indicators.

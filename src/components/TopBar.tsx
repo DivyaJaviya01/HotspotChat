@@ -6,6 +6,8 @@ import { colors, styles, ui } from '../theme/styles';
 interface Action {
   icon: string;
   onPress: () => void;
+  /** 'neutral' renders a grey icon button; default is red (leave / delete). */
+  tone?: 'danger' | 'neutral';
 }
 
 interface Props {
@@ -33,8 +35,12 @@ export function TopBar({ icon, title, hostIp, actions }: Props) {
       </View>
       <View style={styles.topBarRight}>
         {actions.map((a) => (
-          <TouchableOpacity key={a.icon} style={styles.exitBtn} onPress={a.onPress}>
-            <MaterialCommunityIcons name={a.icon} size={18} color={colors.danger} />
+          <TouchableOpacity
+            key={a.icon}
+            style={a.tone === 'neutral' ? [styles.exitBtn, styles.iconBtnNeutral] : styles.exitBtn}
+            onPress={a.onPress}
+          >
+            <MaterialCommunityIcons name={a.icon} size={18} color={a.tone === 'neutral' ? colors.muted : colors.danger} />
           </TouchableOpacity>
         ))}
       </View>

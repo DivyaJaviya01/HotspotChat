@@ -431,6 +431,10 @@ export const styles = StyleSheet.create({
     color: '#94a3b8',
     lineHeight: 18,
   },
+  iconBtnNeutral: {
+    backgroundColor: '#16161e',
+    borderColor: '#22222c',
+  },
 });
 
 /** Small layout helpers (replace former inline styles). */
@@ -443,4 +447,13 @@ export const ui = StyleSheet.create({
   iconCenter12: { alignSelf: 'center', marginBottom: 12 },
   rowCenter: { alignItems: 'center' },
   fullWidthBtn: { flex: 0, width: '100%', marginTop: 16 },
+  shareBtn: {
+    flex: 0,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    paddingVertical: 11,
+    marginTop: 12,
+  },
 });

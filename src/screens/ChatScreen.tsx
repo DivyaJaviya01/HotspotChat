@@ -16,6 +16,7 @@ import { ChatClient } from '../client/useChatClient';
 import { TopBar } from '../components/TopBar';
 import { Message } from '../protocol';
 import { colors, styles, ui } from '../theme/styles';
+import { shareRoomInvite } from '../share';
 
 const formatTime = (ts: number) => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
@@ -58,6 +59,7 @@ export function ChatScreen({ client }: { client: ChatClient }) {
   };
 
   const actions = [
+    { icon: 'share-variant', tone: 'neutral' as const, onPress: () => shareRoomInvite(client.room) },
     ...(client.roomOwnedByMe ? [{ icon: 'delete-outline', onPress: () => client.deleteRoom(client.room) }] : []),
     { icon: 'logout-variant', onPress: client.leaveRoom },
   ];

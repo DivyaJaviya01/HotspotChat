@@ -5,6 +5,9 @@
 
 export const SERVER_PORT = 3000;
 
+/** Room the host lands in automatically, so there is never an empty lobby. */
+export const DEFAULT_ROOM = 'General';
+
 /** Max messages kept in memory per room on the host. */
 export const MAX_HISTORY_PER_ROOM = 500;
 

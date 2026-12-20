@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Animated } from 'react-native';
-import { ClientFrame, Message, RoomInfo, SERVER_PORT, ServerFrame, User, decode, encode } from '../protocol';
+import { DEFAULT_ROOM, ClientFrame, Message, RoomInfo, SERVER_PORT, ServerFrame, User, decode, encode } from '../protocol';
 import { HostHandle, getGatewayIp, startHost, stopAnyHost } from '../server/nativeHost';
 
 export type Step = 'setup' | 'connecting' | 'lobby' | 'chat';
@@ -155,6 +155,9 @@ export function useChatClient() {
       setLocalIp(host.current.localIp);
       if (await attemptConnect(`ws://127.0.0.1:${SERVER_PORT}`)) {
         enterLobby(ws.current!);
+        // The host goes straight into the default room, so newcomers see a room to tap instead of an empty lobby.
+        pendingRoomPassword.current = '';
+        send({ type: 'create_room', roomName: DEFAULT_ROOM });
       } else {
         throw new Error('Could not connect to local server.');
       }

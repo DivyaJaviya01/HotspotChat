@@ -14,6 +14,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { colors, styles, ui } from '../theme/styles';
+import { shareApp } from '../share';
 
 const SOCIAL = [
   { icon: 'github', url: 'https://github.com/DivyaJaviya01' },
@@ -25,10 +26,10 @@ const SOCIAL = [
 ];
 
 const HOW_TO = [
-  'Connect all devices to the same Wi-Fi network, OR enable Mobile Hotspot on one device and connect other devices to it.',
-  'Enter a username on each device and tap "Scan Network".',
-  'The app automatically finds the host or starts a local server if you are the first one.',
-  'Create or join rooms in the Lobby, and start chatting instantly!',
+  'Connect all devices to the same Wi-Fi network, OR turn on Mobile Hotspot on one device (the host) and connect the others to it.',
+  'Enter a username and tap "Scan Network". The first device becomes the host automatically.',
+  'The host starts in the "General" room — everyone else just taps it in the Lobby.',
+  'Tap the share icon in a room to send a friend the download link and invite steps.',
 ];
 
 interface Props {
@@ -74,6 +75,10 @@ export function SetupScreen({ username, onUsernameChange, onStart }: Props) {
             >
               <MaterialCommunityIcons name="wifi" size={18} color="#fff" style={ui.mr8} />
               <Text style={styles.primaryBtnText}>Scan Network</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={[styles.cancelBtn, ui.shareBtn]} onPress={shareApp} activeOpacity={0.7}>
+              <MaterialCommunityIcons name="share-variant-outline" size={16} color={colors.muted} />
+              <Text style={styles.cancelBtnText}>Share app with a friend</Text>
             </TouchableOpacity>
           </View>
 
